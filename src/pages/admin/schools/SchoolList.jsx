@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -27,7 +28,7 @@ const SchoolList = () => {
     "Content-Type": "application/json",
   };
 
-  // 🔹 FETCH
+  // FETCH
   const fetchSchools = async () => {
     try {
       setLoading(true);
@@ -44,7 +45,7 @@ const SchoolList = () => {
     fetchSchools();
   }, []);
 
-  // 🔹 ADD / UPDATE
+  // ADD / UPDATE
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -64,7 +65,7 @@ const SchoolList = () => {
     }
   };
 
-  // 🔹 EDIT
+  // EDIT
   const handleEdit = (s) => {
     setFormData({
       name: s.name || "",
@@ -81,7 +82,7 @@ const SchoolList = () => {
     setEditId(s.id);
   };
 
-  // 🔹 DELETE
+  // DELETE
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this school?")) return;
     await axios.delete(`${API_URL}${id}/`, { headers });
@@ -89,11 +90,36 @@ const SchoolList = () => {
   };
 
   return (
-    <div className="p-6">
-      <h2 className="text-2xl font-bold mb-4">🏫 Schools Management</h2>
+    <div
+      style={{
+        padding: "30px",
+        backgroundColor: "#f8fafc",
+        minHeight: "100vh",
+        boxSizing: "border-box",
+      }}
+    >
+      <h2
+        style={{
+          fontSize: "28px",
+          fontWeight: "bold",
+          color: "#111827",
+          marginBottom: "25px",
+        }}
+      >
+        🏫 Schools Management
+      </h2>
 
       {/* FORM */}
-      <form onSubmit={handleSubmit} className="grid grid-cols-3 gap-3 mb-6">
+      <form
+        onSubmit={handleSubmit}
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "10px",
+          marginBottom: "25px",
+          alignItems: "center",
+        }}
+      >
         {[
           ["School Name", "name"],
           ["School Code", "school_code"],
@@ -113,16 +139,32 @@ const SchoolList = () => {
             onChange={(e) =>
               setFormData({ ...formData, [key]: e.target.value })
             }
-            className="border p-2"
             required
+            style={{
+              width: "195px",
+              height: "42px",
+              padding: "10px",
+              border: "1px solid #cbd5e1",
+              borderRadius: "5px",
+              fontSize: "15px",
+              boxSizing: "border-box",
+              outline: "none",
+            }}
           />
         ))}
 
         <button
           type="submit"
-          className={`px-4 py-2 text-white ${
-            editId ? "bg-green-600" : "bg-blue-600"
-          }`}
+          style={{
+            padding: "12px 22px",
+            backgroundColor: editId ? "#16a34a" : "#2563eb",
+            color: "#ffffff",
+            border: "none",
+            borderRadius: "7px",
+            fontSize: "15px",
+            fontWeight: "bold",
+            cursor: "pointer",
+          }}
         >
           {editId ? "Update School" : "Add School"}
         </button>
@@ -134,7 +176,15 @@ const SchoolList = () => {
               setEditId(null);
               setFormData(emptyForm);
             }}
-            className="px-4 py-2 bg-gray-400 text-white"
+            style={{
+              padding: "12px 22px",
+              backgroundColor: "#64748b",
+              color: "#ffffff",
+              border: "none",
+              borderRadius: "7px",
+              fontSize: "15px",
+              cursor: "pointer",
+            }}
           >
             Cancel
           </button>
@@ -142,48 +192,115 @@ const SchoolList = () => {
       </form>
 
       {/* TABLE */}
-      <table className="w-full border">
-        <thead className="bg-gray-100">
-          <tr>
-            <th className="border p-2">Name</th>
-            <th className="border p-2">City</th>
-            <th className="border p-2">Board</th>
-            <th className="border p-2">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {loading ? (
+      <div
+        style={{
+          width: "100%",
+          overflowX: "auto",
+          backgroundColor: "#ffffff",
+          borderRadius: "8px",
+          boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
+        }}
+      >
+        <table
+          style={{
+            width: "100%",
+            borderCollapse: "collapse",
+            textAlign: "left",
+          }}
+        >
+          <thead style={{ backgroundColor: "#e2e8f0" }}>
             <tr>
-              <td colSpan="4" className="text-center p-4">Loading...</td>
+              {["Name", "City", "Board", "Actions"].map((heading) => (
+                <th
+                  key={heading}
+                  style={{
+                    padding: "14px",
+                    borderBottom: "1px solid #cbd5e1",
+                    color: "#1e293b",
+                    fontSize: "15px",
+                    fontWeight: "bold",
+                  }}
+                >
+                  {heading}
+                </th>
+              ))}
             </tr>
-          ) : schools.length === 0 ? (
-            <tr>
-              <td colSpan="4" className="text-center p-4 text-gray-500">
-                No schools found
-              </td>
-            </tr>
-          ) : (
-            schools.map((s) => (
-              <tr key={s.id}>
-                <td className="border p-2">{s.name}</td>
-                <td className="border p-2">{s.city}</td>
-                <td className="border p-2">{s.board}</td>
-                <td className="border p-2 text-center space-x-2">
-                  <button onClick={() => handleEdit(s)} className="text-blue-600">
-                    Edit
-                  </button>
-                  <button
-                    onClick={() => handleDelete(s.id)}
-                    className="text-red-600"
-                  >
-                    Delete
-                  </button>
+          </thead>
+
+          <tbody>
+            {loading ? (
+              <tr>
+                <td colSpan="4" style={{ textAlign: "center", padding: "20px" }}>
+                  Loading...
                 </td>
               </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+            ) : schools.length === 0 ? (
+              <tr>
+                <td
+                  colSpan="4"
+                  style={{
+                    textAlign: "center",
+                    padding: "20px",
+                    color: "#64748b",
+                  }}
+                >
+                  No schools found
+                </td>
+              </tr>
+            ) : (
+              schools.map((s) => (
+                <tr key={s.id}>
+                  <td style={{ padding: "13px", borderBottom: "1px solid #e2e8f0" }}>
+                    {s.name}
+                  </td>
+                  <td style={{ padding: "13px", borderBottom: "1px solid #e2e8f0" }}>
+                    {s.city}
+                  </td>
+                  <td style={{ padding: "13px", borderBottom: "1px solid #e2e8f0" }}>
+                    {s.board}
+                  </td>
+                  <td
+                    style={{
+                      padding: "13px",
+                      borderBottom: "1px solid #e2e8f0",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    <button
+                      onClick={() => handleEdit(s)}
+                      style={{
+                        padding: "9px 18px",
+                        backgroundColor: "#2563eb",
+                        color: "#ffffff",
+                        border: "none",
+                        borderRadius: "5px",
+                        cursor: "pointer",
+                        marginRight: "8px",
+                      }}
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                      onClick={() => handleDelete(s.id)}
+                      style={{
+                        padding: "9px 18px",
+                        backgroundColor: "#dc2626",
+                        color: "#ffffff",
+                        border: "none",
+                        borderRadius: "5px",
+                        cursor: "pointer",
+                      }}
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };

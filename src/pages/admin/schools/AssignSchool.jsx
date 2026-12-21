@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -13,7 +14,7 @@ const AssignSchool = () => {
     "Content-Type": "application/json",
   };
 
-  // 🔹 Fetch schools
+  // Fetch schools
   const fetchSchools = async () => {
     const res = await axios.get(
       "http://127.0.0.1:8000/api/admin/schools/",
@@ -22,7 +23,7 @@ const AssignSchool = () => {
     setSchools(res.data);
   };
 
-  // 🔹 Fetch school admins (ALL admins + assigned flag)
+  // Fetch school admins
   const fetchAdmins = async () => {
     const res = await axios.get(
       "http://127.0.0.1:8000/api/auth/admin/school-admins/",
@@ -36,7 +37,7 @@ const AssignSchool = () => {
     fetchAdmins();
   }, []);
 
-  // 🔹 Assign school admin
+  // Assign school admin
   const handleAssign = async (e) => {
     e.preventDefault();
 
@@ -62,7 +63,7 @@ const AssignSchool = () => {
       setSchoolId("");
       setAdminId("");
 
-      // 🔄 refresh admin list (to disable assigned admin)
+      // Refresh admin list
       fetchAdmins();
     } catch (err) {
       alert(
@@ -75,70 +76,152 @@ const AssignSchool = () => {
   };
 
   return (
-    <div className="p-6 max-w-xl">
-      <h2 className="text-2xl font-bold mb-4">
-        🏫 Assign School Admin
-      </h2>
-
-      <form onSubmit={handleAssign} className="space-y-4">
-        {/* SCHOOL SELECT */}
-        <div>
-          <label className="block mb-1 font-medium">
-            School
-          </label>
-          <select
-            className="w-full border p-2"
-            value={schoolId}
-            onChange={(e) => setSchoolId(e.target.value)}
-            required
-          >
-            <option value="">-- Select School --</option>
-            {schools.map((s) => (
-              <option key={s.id} value={s.id}>
-                {s.name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* ADMIN SELECT */}
-        <div>
-          <label className="block mb-1 font-medium">
-            School Admin
-          </label>
-          <select
-            className="w-full border p-2"
-            value={adminId}
-            onChange={(e) => setAdminId(e.target.value)}
-            required
-          >
-            <option value="">
-              -- Select School Admin --
-            </option>
-
-            {admins.map((a) => (
-              <option
-                key={a.id}
-                value={a.id}               // ✅ user id
-                disabled={a.is_assigned}   // ✅ block assigned admins
-              >
-                {a.username}
-                {a.is_assigned
-                  ? " (Already Assigned)"
-                  : ""}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="bg-blue-600 text-white px-4 py-2 rounded"
+    <div
+      style={{
+        
+        padding: "40px 30px",
+        backgroundColor: "#f8fafc",
+        boxSizing: "border-box",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: "600px",
+          margin: "20px auto",
+          padding: "30px",
+          backgroundColor: "#ffffff",
+          borderRadius: "10px",
+          boxShadow: "0 3px 15px rgba(0,0,0,0.08)",
+        }}
+      >
+        <h2
+          style={{
+            fontSize: "26px",
+            fontWeight: "bold",
+            color: "#111827",
+            marginBottom: "28px",
+          }}
         >
-          {loading ? "Assigning..." : "Assign"}
-        </button>
-      </form>
+          🏫 Assign School Admin
+        </h2>
+
+        <form
+          onSubmit={handleAssign}
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "22px",
+          }}
+        >
+          {/* SCHOOL SELECT */}
+          <div>
+            <label
+              style={{
+                display: "block",
+                marginBottom: "9px",
+                fontWeight: "600",
+                color: "#334155",
+                fontSize: "15px",
+              }}
+            >
+              School
+            </label>
+
+            <select
+              value={schoolId}
+              onChange={(e) => setSchoolId(e.target.value)}
+              required
+              style={{
+                width: "100%",
+                padding: "13px",
+                border: "1px solid #cbd5e1",
+                borderRadius: "6px",
+                fontSize: "15px",
+                backgroundColor: "#ffffff",
+                color: "#334155",
+                outline: "none",
+                boxSizing: "border-box",
+              }}
+            >
+              <option value="">-- Select School --</option>
+
+              {schools.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* ADMIN SELECT */}
+          <div>
+            <label
+              style={{
+                display: "block",
+                marginBottom: "9px",
+                fontWeight: "600",
+                color: "#334155",
+                fontSize: "15px",
+              }}
+            >
+              School Admin
+            </label>
+
+            <select
+              value={adminId}
+              onChange={(e) => setAdminId(e.target.value)}
+              required
+              style={{
+                width: "100%",
+                padding: "13px",
+                border: "1px solid #cbd5e1",
+                borderRadius: "6px",
+                fontSize: "15px",
+                backgroundColor: "#ffffff",
+                color: "#334155",
+                outline: "none",
+                boxSizing: "border-box",
+              }}
+            >
+              <option value="">
+                -- Select School Admin --
+              </option>
+
+              {admins.map((a) => (
+                <option
+                  key={a.id}
+                  value={a.id}
+                  disabled={a.is_assigned}
+                >
+                  {a.username}
+                  {a.is_assigned
+                    ? " (Already Assigned)"
+                    : ""}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            style={{
+              padding: "13px 22px",
+              backgroundColor: loading ? "#94a3b8" : "#2563eb",
+              color: "#ffffff",
+              border: "none",
+              borderRadius: "7px",
+              fontSize: "16px",
+              fontWeight: "bold",
+              cursor: loading ? "not-allowed" : "pointer",
+              alignSelf: "flex-start",
+              minWidth: "130px",
+            }}
+          >
+            {loading ? "Assigning..." : "Assign"}
+          </button>
+        </form>
+      </div>
     </div>
   );
 };

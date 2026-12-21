@@ -1,7 +1,11 @@
 .footer {
+  width: 100%;
   background: #0f172a;
   color: #e5e7eb;
   padding: 22px;
   text-align: center;
   font-size: 14px;
+  margin-top: auto;
+  flex-shrink: 0;
+  box-sizing: border-box;
 }

@@ -1,3 +1,4 @@
+
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
@@ -57,31 +58,109 @@ export default function EditSchool() {
     }
   };
 
-  if (loading) return <p>Loading...</p>;
+  if (loading)
+    return (
+      <p
+        style={{
+          textAlign: "center",
+          marginTop: "50px",
+          fontSize: "18px",
+          color: "#475569",
+        }}
+      >
+        Loading...
+      </p>
+    );
 
   return (
-    <div style={{ padding: "40px" }}>
-      <h2>✏️ Update School</h2>
+    <div
+      style={{
+        minHeight: "100vh",
+        padding: "40px 20px",
+        backgroundColor: "#f8fafc",
+        boxSizing: "border-box",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: "550px",
+          margin: "30px auto",
+          padding: "30px",
+          backgroundColor: "#ffffff",
+          borderRadius: "10px",
+          boxShadow: "0 3px 15px rgba(0,0,0,0.08)",
+        }}
+      >
+        <h2
+          style={{
+            textAlign: "center",
+            fontSize: "26px",
+            color: "#111827",
+            marginBottom: "25px",
+          }}
+        >
+          ✏️ Update School
+        </h2>
 
-      <form onSubmit={handleUpdate}>
-        <input
-          name="name"
-          value={school.name}
-          onChange={handleChange}
-          placeholder="School Name"
-          required
-        />
+        <form
+          onSubmit={handleUpdate}
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "18px",
+          }}
+        >
+          <input
+            name="name"
+            value={school.name}
+            onChange={handleChange}
+            placeholder="School Name"
+            required
+            style={{
+              width: "100%",
+              padding: "13px",
+              border: "1px solid #cbd5e1",
+              borderRadius: "6px",
+              fontSize: "15px",
+              boxSizing: "border-box",
+              outline: "none",
+            }}
+          />
 
-        <input
-          name="city"
-          value={school.city}
-          onChange={handleChange}
-          placeholder="City"
-          required
-        />
+          <input
+            name="city"
+            value={school.city}
+            onChange={handleChange}
+            placeholder="City"
+            required
+            style={{
+              width: "100%",
+              padding: "13px",
+              border: "1px solid #cbd5e1",
+              borderRadius: "6px",
+              fontSize: "15px",
+              boxSizing: "border-box",
+              outline: "none",
+            }}
+          />
 
-        <button type="submit">Update School</button>
-      </form>
+          <button
+            type="submit"
+            style={{
+              padding: "13px",
+              backgroundColor: "#2563eb",
+              color: "#ffffff",
+              border: "none",
+              borderRadius: "6px",
+              fontSize: "16px",
+              fontWeight: "bold",
+              cursor: "pointer",
+            }}
+          >
+            Update School
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,3 @@
-
 import { useNavigate } from "react-router-dom";
 
 export default function AdminDashboard() {
@@ -180,4 +179,3 @@ const action = {
   fontSize: "14px",
   fontWeight: "bold",
 };
-

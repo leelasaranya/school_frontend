@@ -6,7 +6,7 @@ export default function Dashboard() {
 
   return (
     <div>
-      <h2>Dashboard</h2>
+      <h2> Teacher Dashboard</h2>
       <p>Name: {user.full_name}</p>
       <p>Role: {user.role}</p>
 
